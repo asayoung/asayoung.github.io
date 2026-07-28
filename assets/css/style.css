@@ -291,6 +291,165 @@ section {
   margin-bottom: 8px;
 }
 
+.badge.badge-talk { color: #4f6a52; }
+.badge.badge-poster { color: #5a5f8a; }
+.badge.badge-preprint { color: #8a5a3f; }
+
+/* ---------- Expandable publication / talk / poster entries ---------- */
+
+.pub-list {
+  display: flex;
+  flex-direction: column;
+}
+
+details.pub-entry {
+  border-bottom: 1px solid var(--color-border);
+  padding: 18px 0;
+}
+
+details.pub-entry:first-child {
+  padding-top: 0;
+}
+
+details.pub-entry > summary {
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 32px;
+}
+
+details.pub-entry > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.pub-entry > summary::after {
+  content: "+";
+  position: absolute;
+  top: 0;
+  right: 4px;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-accent-light);
+}
+
+details.pub-entry[open] > summary::after {
+  content: "\2212";
+}
+
+details.pub-entry > summary:hover .pub-title {
+  color: var(--color-accent);
+}
+
+.pub-abstract-preview {
+  color: var(--color-text-muted);
+  font-size: 0.94rem;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.pub-expanded {
+  margin-top: 16px;
+  padding-top: 2px;
+}
+
+.pub-abstract-full {
+  font-size: 0.96rem;
+}
+
+.pdf-embed {
+  margin-top: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+}
+
+.pdf-embed iframe {
+  width: 100%;
+  height: 640px;
+  border: 0;
+  display: block;
+}
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  text-decoration: none !important;
+  border: 1px solid var(--color-accent-light);
+  color: var(--color-accent);
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.download-btn:hover {
+  background: var(--color-bg-alt);
+}
+
+.section-note {
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  font-style: italic;
+  margin: -8px 0 18px;
+}
+
+/* ---------- Contact text (obfuscated, non-clickable) ---------- */
+
+.contact-block {
+  margin: 18px 0 8px;
+}
+
+.contact-line {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  margin: 0 0 4px;
+}
+
+.contact-line strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* ---------- CV page ---------- */
+
+.cv-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.cv-embed {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+}
+
+.cv-embed iframe {
+  width: 100%;
+  height: 85vh;
+  min-height: 600px;
+  border: 0;
+  display: block;
+}
+
 /* ---------- Photo gallery ---------- */
 
 .gallery {
