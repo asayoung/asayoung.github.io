@@ -340,6 +340,11 @@ details.pub-entry > summary:hover .pub-title {
   color: var(--color-accent);
 }
 
+details.pub-entry[open] > summary .pub-abstract-preview,
+details.pub-entry[open] > summary .read-more {
+  display: none;
+}
+
 .pub-abstract-preview {
   color: var(--color-text-muted);
   font-size: 0.94rem;
@@ -407,6 +412,21 @@ details.pub-entry > summary:hover .pub-title {
   margin: -8px 0 18px;
 }
 
+/* ---------- Simple (non-expandable) entries, e.g. talks with no shareable materials ---------- */
+
+.pub-entry-simple {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pub-entry-simple:first-child {
+  padding-top: 0;
+}
+
+.pub-entry-simple:last-child {
+  border-bottom: none;
+}
+
 /* ---------- Contact text (obfuscated, non-clickable) ---------- */
 
 .contact-block {
@@ -432,22 +452,81 @@ details.pub-entry > summary:hover .pub-title {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 28px;
 }
 
-.cv-embed {
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--color-bg-alt);
+.cv-toolbar h1 {
+  margin: 0;
 }
 
-.cv-embed iframe {
-  width: 100%;
-  height: 85vh;
-  min-height: 600px;
-  border: 0;
-  display: block;
+.cv-section {
+  margin-bottom: 34px;
+}
+
+.cv-section h2 {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.cv-subheading {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: 18px 0 8px;
+}
+
+.cv-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.cv-entry-main p {
+  margin: 0 0 2px;
+}
+
+.cv-entry-org {
+  font-weight: 600;
+}
+
+.cv-entry-role {
+  font-size: 0.94rem;
+  color: var(--color-text-muted);
+}
+
+.cv-entry-detail {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.cv-entry-date {
+  flex: 0 0 auto;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.cv-pub-list {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.cv-pub-list li {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  padding-left: 1.1em;
+  text-indent: -1.1em;
 }
 
 /* ---------- Photo gallery ---------- */
@@ -500,6 +579,32 @@ figcaption strong {
   color: var(--color-text);
   font-size: 0.95rem;
   margin-bottom: 2px;
+}
+
+.photo-caption-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.photo-title {
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.photo-year {
+  flex: 0 0 auto;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.photo-blurb {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 /* ---------- Footer ---------- */
