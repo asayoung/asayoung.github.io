@@ -531,6 +531,16 @@ details.pub-entry[open] > summary .read-more {
 
 /* ---------- Photo gallery ---------- */
 
+.scrapbook-year {
+  margin-bottom: 40px;
+}
+
+.scrapbook-year h2 {
+  font-size: 1.15rem;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

@@ -1,2 +1,6 @@
 .DS_Store
 Thumbs.db
+
+# Raw scrapbook source photos (originals + RAW + index spreadsheet) —
+# not served by the site; optimized copies live in assets/img/.
+/photos/
