@@ -8,7 +8,7 @@ Personal academic website — plain HTML/CSS, no build step, hosted on GitHub Pa
 index.html             Landing page (bio, research interests, contact links)
 papers.html            Publications, conference talks, conference posters, and preprints
 cv.html                CV — transcribed as HTML content, plus a download link for the PDF
-scrapbook.html         Photo scrapbook: title, year, and blurb per entry
+scrapbook.html         Photo scrapbook: image + a short caption per entry, newest first
 assets/css/style.css   All site styling (edit colors via the :root variables at the top)
 assets/js/site.js      Lazy-loads embedded PDFs the first time an entry is expanded
 assets/img/            Put your headshot and scrapbook photos here
@@ -26,13 +26,12 @@ filled in from the files you provided.
 
 ### Adding a scrapbook photo
 
+Entries run newest-first — add new ones at the top of `.gallery` in `scrapbook.html`.
+
 1. Drop the image file into `assets/img/`.
-2. In `scrapbook.html`, for each gallery entry replace the placeholder `<svg>...</svg>` block
-   inside `.photo-frame` with:
-   ```html
-   <img src="assets/img/your-photo.jpg" alt="Describe the photo">
-   ```
-3. Fill in the `.photo-title`, `.photo-year`, and `.photo-blurb` text for that entry.
+2. Copy an existing `<figure class="photo-card">…</figure>` block and put it first.
+3. Point the `<img src="...">` at your new file and write the `<figcaption>` text — just a
+   short caption, no title or year label (the gallery is intentionally undecorated).
 
 ### Adding a publication, talk, poster, or preprint
 
