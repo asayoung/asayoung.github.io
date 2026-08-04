@@ -28,14 +28,19 @@ filled in from the files you provided.
 
 Entries run newest-first — add new ones at the top of `.gallery` in `scrapbook.html`. Each
 entry is a `<details class="photo-card">`: clicking the photo (or anywhere in the card)
-expands it — the caption swaps from a clamped 2-line preview to the full text, and the card
-grows to full width with a larger, uncropped image.
+expands it — the caption swaps from a short preview to the full text, and the card grows to
+full width with a larger, uncropped image.
 
 1. Drop the image file into `assets/img/`.
 2. Copy an existing `<details class="photo-card">…</details>` block and put it first.
-3. Point the `<img src="...">` at your new file, and write the caption text **twice** — once
-   in `.photo-caption` (inside `<summary>`, shown truncated) and once in `.photo-caption-full`
-   (shown only when expanded). Keep both copies identical; the CSS does the truncating.
+3. Point the `<img src="...">` at your new file, and fill in two versions of the caption:
+   - `.photo-caption` (inside `<summary>`) — if the full caption is short (roughly a
+     sentence or two, under ~130 characters), just use it as-is. If it's longer, manually
+     trim it to a clean word boundary and end it with `&hellip;`. Truncation is done in the
+     text itself, not with CSS clamping — a CSS multi-line clamp can visually slice the last
+     line of text mid-character on some browsers, which is what this avoids.
+   - `.photo-caption-full` (after `</summary>`) — the complete, untruncated caption, shown
+     only when the card is expanded.
 
 ### Adding a publication, talk, poster, or preprint
 
