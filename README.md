@@ -26,12 +26,16 @@ filled in from the files you provided.
 
 ### Adding a scrapbook photo
 
-Entries run newest-first — add new ones at the top of `.gallery` in `scrapbook.html`.
+Entries run newest-first — add new ones at the top of `.gallery` in `scrapbook.html`. Each
+entry is a `<details class="photo-card">`: clicking the photo (or anywhere in the card)
+expands it — the caption swaps from a clamped 2-line preview to the full text, and the card
+grows to full width with a larger, uncropped image.
 
 1. Drop the image file into `assets/img/`.
-2. Copy an existing `<figure class="photo-card">…</figure>` block and put it first.
-3. Point the `<img src="...">` at your new file and write the `<figcaption>` text — just a
-   short caption, no title or year label (the gallery is intentionally undecorated).
+2. Copy an existing `<details class="photo-card">…</details>` block and put it first.
+3. Point the `<img src="...">` at your new file, and write the caption text **twice** — once
+   in `.photo-caption` (inside `<summary>`, shown truncated) and once in `.photo-caption-full`
+   (shown only when expanded). Keep both copies identical; the CSS does the truncating.
 
 ### Adding a publication, talk, poster, or preprint
 
