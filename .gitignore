@@ -4,3 +4,7 @@ Thumbs.db
 # Raw scrapbook source photos (originals + RAW + index spreadsheet) —
 # not served by the site; optimized copies live in assets/img/.
 /photos/
+
+# Raw profile photo source — the copy actually used by the site
+# lives at assets/img/headshot.jpg.
+/profile_pic/

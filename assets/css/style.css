@@ -340,19 +340,22 @@ details.pub-entry > summary:hover .pub-title {
   color: var(--color-accent);
 }
 
-details.pub-entry[open] > summary .pub-abstract-preview,
 details.pub-entry[open] > summary .read-more {
   display: none;
 }
 
-.pub-abstract-preview {
+.pub-abstract {
   color: var(--color-text-muted);
   font-size: 0.94rem;
   margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+}
+
+.pub-abstract-rest {
+  display: none;
+}
+
+details.pub-entry[open] .pub-abstract-rest {
+  display: inline;
 }
 
 .read-more {
@@ -366,10 +369,6 @@ details.pub-entry[open] > summary .read-more {
 .pub-expanded {
   margin-top: 16px;
   padding-top: 2px;
-}
-
-.pub-abstract-full {
-  font-size: 0.96rem;
 }
 
 .pdf-embed {
@@ -410,6 +409,34 @@ details.pub-entry[open] > summary .read-more {
   font-size: 0.88rem;
   font-style: italic;
   margin: -8px 0 18px;
+}
+
+/* ---------- Recent highlights (auto-populated from cv.html) ---------- */
+
+.highlights-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.highlights-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.highlights-list li:last-child {
+  border-bottom: none;
+}
+
+.highlights-list li strong {
+  color: var(--color-accent);
+}
+
+.highlights-loading {
+  color: var(--color-text-muted);
+  font-style: italic;
 }
 
 /* ---------- Simple (non-expandable) entries, e.g. talks with no shareable materials ---------- */
@@ -459,8 +486,38 @@ details.pub-entry[open] > summary .read-more {
   margin: 0;
 }
 
-.cv-section {
-  margin-bottom: 34px;
+details.cv-section {
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+details.cv-section > summary {
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding: 14px 28px 14px 0;
+}
+
+details.cv-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.cv-section > summary:hover h2 {
+  color: var(--color-accent-light);
+}
+
+details.cv-section > summary::after {
+  content: "+";
+  position: absolute;
+  top: 10px;
+  right: 4px;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--color-accent-light);
+}
+
+details.cv-section[open] > summary::after {
+  content: "\2212";
 }
 
 .cv-section h2 {
@@ -470,9 +527,11 @@ details.pub-entry[open] > summary .read-more {
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--color-accent);
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 8px;
-  margin-bottom: 16px;
+  margin: 0;
+}
+
+.cv-section-body {
+  padding-bottom: 22px;
 }
 
 .cv-subheading {
@@ -539,7 +598,6 @@ details.pub-entry[open] > summary .read-more {
 }
 
 details.photo-card {
-  grid-column: span 1;
   margin: 0;
   border: 1px solid var(--color-border);
   border-radius: 8px;
@@ -548,7 +606,27 @@ details.photo-card {
 }
 
 details.photo-card[open] {
-  grid-column: 1 / -1;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 60;
+  width: min(92vw, 640px);
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.scrapbook-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 17, 13, 0.55);
+  z-index: 55;
+}
+
+body.scrapbook-open .scrapbook-backdrop {
+  display: block;
 }
 
 details.photo-card > summary {
@@ -591,7 +669,7 @@ details.photo-card > summary:hover {
 
 details.photo-card[open] .photo-frame {
   aspect-ratio: auto;
-  max-height: 65vh;
+  max-height: 60vh;
   background: var(--color-bg-alt);
 }
 
@@ -599,7 +677,7 @@ details.photo-card[open] .photo-frame img {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 65vh;
+  max-height: 60vh;
   object-fit: contain;
   margin: 0 auto;
 }
