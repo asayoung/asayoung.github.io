@@ -5,7 +5,7 @@ Personal academic website — plain HTML/CSS, no build step, hosted on GitHub Pa
 ## Structure
 
 ```
-index.html             Landing page (bio, research interests, contact links)
+index.html             Landing page (bio, contact links, auto-populated Recent Highlights)
 papers.html            Publications, conference talks, conference posters, and preprints
 cv.html                CV — transcribed as HTML content, plus a download link for the PDF
 scrapbook.html         Photo scrapbook: image + a short caption per entry, newest first
@@ -19,10 +19,12 @@ cv/                    Your CV PDF (asa-young-cv.pdf) — source for the cv.html
 
 ## Customize the content
 
-Every page has placeholder text in `[brackets]` — search for `[` to find everything that
-still needs your real information: bio, research blurb, and scrapbook entries. The name,
-department, CV, and papers/talks/posters listed in `papers.html` and `cv.html` are already
-filled in from the files you provided.
+Every page is filled in with your real information — name, bio, department, CV, and the
+papers/talks/posters/scrapbook entries all came from the files you provided. `index.html`
+currently has no About or Research Interests section; add them back as `<section>` elements
+in `main .wrap` whenever you're ready (an old version is in git history — e.g.
+`git show 99419c0:index.html` — if you want a starting template instead of writing from
+scratch).
 
 ### Adding a scrapbook photo
 
@@ -57,9 +59,9 @@ larger and uncropped. Only one card can be open at a time. This is handled by th
   what stops the sneak-peek text from jumping to a new position when a reader clicks to
   expand it. Below that, the paper is embedded via `<iframe data-src="papers/your-file.pdf"
   ...>` (the `data-src`, not `src`, is what makes it lazy-load only when expanded — keep that
-  attribute name), plus a download link and, if there's a DOI, a "View published version" /
-  "View on OSF" link. Add the DOI as a link in the meta line too
-  (`<a href="https://doi.org/...">doi.org/...</a>`).
+  attribute name), plus a download link. The DOI (if there is one) is a link in the meta line
+  (`<a href="https://doi.org/...">doi.org/...</a>`) — that's the only "go to the published
+  version" link; there's deliberately no second redundant link for it in `.pub-links`.
 - **Conference Talks** — simple `<div class="pub-entry-simple">` blocks with just a badge,
   title, and venue/year line (no abstract or slides, since talks aren't posted). Copy an
   existing entry to add another.

@@ -210,23 +210,6 @@ section {
   margin-bottom: 44px;
 }
 
-.research-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.research-tags li {
-  background: var(--color-bg-alt);
-  color: var(--color-text-muted);
-  font-size: 0.85rem;
-  padding: 5px 12px;
-  border-radius: 6px;
-}
-
 /* ---------- Publication / presentation list ---------- */
 
 .pub-list {
