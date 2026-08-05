@@ -10,6 +10,7 @@
   --color-text-muted: #6b6660;
   --color-accent: #6a4f3a;
   --color-accent-light: #b98d5e;
+  --color-highlight: #2f6f68;
   --color-border: #e3ddd3;
   --max-width: 780px;
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
@@ -413,8 +414,8 @@ details.pub-entry[open] .pub-abstract-rest {
   border-bottom: none;
 }
 
-.highlights-list li strong {
-  color: var(--color-accent);
+.highlight-label {
+  color: var(--color-highlight);
 }
 
 .highlights-loading {

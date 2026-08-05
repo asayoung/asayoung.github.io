@@ -74,6 +74,7 @@ if (highlightsList) {
         li.className = "highlight-item";
 
         var label = document.createElement("strong");
+        label.className = "highlight-label";
         label.textContent = "New " + item.getAttribute("data-type") + ": ";
         li.appendChild(label);
 
