@@ -551,6 +551,18 @@ details.cv-section[open] > summary::after {
   color: var(--color-text-muted);
 }
 
+.cv-course-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0 0 0 1.1em;
+}
+
+.cv-course-list li {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
 .cv-entry-date {
   flex: 0 0 auto;
   font-size: 0.86rem;
